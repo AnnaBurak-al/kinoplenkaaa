@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Кинопленка - Каталог</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+    <header>
+        <h1>КИНОПЛЕНКА</h1>
+    </header>
+
+    <main>
+        <section class="catalog-intro">
+            <h2>Полный каталог фильмов</h2>
+            <p>Здесь собраны все доступные на сайте ленты.</p>
+        </section>
+
+        <div class="movie-list">
+
+            <div class="movie-card">
+                <img src="img1.jpg" alt="Подольские курсанты" class="movie-poster">
+                <h3>Подольские курсанты</h3>
+                <p>Жанр: Драма</p>
+            </div>
+
+            <div class="movie-card">
+                <img src="img2.jpg" alt="Титаник" class="movie-poster">
+                <h3>Титаник</h3>
+                <p>Жанр: Драма-катастрофа</p>
+            </div>
+
+            <div class="movie-card">
+                <img src="img4.jpg" alt="Дангал" class="movie-poster">
+                <h3>Дангал</h3>
+                <p>Жанр: Спорт, Биография</p>
+            </div>
+
+            <div class="movie-card">
+                <img src="img5.jpg" alt="Побег из Шоушенка" class="movie-poster">
+                <h3>Побег из Шоушенка</h3>
+                <p>Жанр: Драма</p>
+            </div>
+
+            <div class="movie-card">
+                <img src="img6.jpg" alt="Достать ножи" class="movie-poster">
+                <h3>Достать ножи</h3>
+                <p>Жанр: Детектив</p>
+            </div>
+
+            <div class="movie-card">
+                <img src="img7.jpg" alt="Они сражались за Родину" class="movie-poster">
+                <h3>Они сражались за Родину</h3>
+                <p>Жанр: Военная драма</p>
+            </div>
+
+            <div class="movie-card">
+                <img src="img8.jpg" alt="Спеши любить" class="movie-poster">
+                <h3>Спеши любить</h3>
+                <p>Жанр: Мелодрама</p>
+            </div>
+
+            <div class="movie-card">
+                <img src="img9.jpg" alt="Пальма" class="movie-poster">
+                <h3>Пальма</h3>
+                <p>Жанр: Семейный</p>
+            </div>
+        </div>
+    </main>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог фильмов</a></li>
+            <li><a href="reviews.html">Отзывы</a></li>
+        </ul>
+    </nav>
+
+    <footer>
+        <p>&copy; 2026 Кинопленка. </p>
+    </footer>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW registered:', reg))
+                    .catch(err => console.log('SW failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

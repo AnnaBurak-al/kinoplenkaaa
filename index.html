@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Кинопленка - Главная</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#8b0000">
+</head>
+
+
+<body>
+    <header>
+        <h1>️ КИНОПЛЕНКА</h1>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>Добро пожаловать!</h2>
+            <p>Здесь ты найдешь лучшие подборки фильмов, сможешь почитать рецензии и оставить свой отзыв.</p>
+            <p class="slogan">Все кино в одном месте. Смотрите новинки, классику и редкие фильмы онлайн в хорошем качестве.</p>
+        </section>
+
+        <section class="featured-movies">
+            <h2>Популярные фильмы</h2>
+            <div class="movie-list">
+                
+                <div class="movie-card">
+                    <img src="img1.jpg" alt="Подольские курсанты" class="movie-poster">
+                    <h3>Подольские курсанты</h3>
+                    <p>Жанр: Драма</p>
+                    <p>Рейтинг: 8.4/10</p>
+                </div>
+
+                <div class="movie-card">
+                    <img src="img2.jpg" alt="Титаник" class="movie-poster">
+                    <h3>Титаник</h3>
+                    <p>Жанр: Драма-катастрофа</p>
+                    <p>Рейтинг: 8.4/10</p>
+                </div>
+
+                <div class="movie-card">
+                    <img src="img5.jpg" alt="Побег из Шоушенка" class="movie-poster">
+                    <h3>Побег из Шоушенка</h3>
+                    <p>Жанр: Драма</p>
+                    <p>Рейтинг: 9.3/10</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог фильмов</a></li>
+            <li><a href="reviews.html">Отзывы</a></li>
+        </ul>
+    </nav>
+
+    <footer>
+        <p>&copy; 2026 Кинопленка.</p>
+    </footer>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('SW registered:', reg))
+        .catch(err => console.log('SW failed:', err));
+    });
+  }
+</script>
+</body>
+</html>

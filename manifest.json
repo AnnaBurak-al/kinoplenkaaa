@@ -1,0 +1,15 @@
+{
+  "name": "Кинопленка",
+  "short_name": "Кинопленка",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#121212",
+  "description": "Лучшие фильмы, каталог и отзывы зрителей",
+ "icons": [
+  {
+    "src": "hap.jpg", 
+    "sizes": "any", 
+    "type": "image/jpeg"
+  }
+]
+}

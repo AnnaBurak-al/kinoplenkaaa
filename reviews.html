@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Кинопленка - Отзывы</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#8b0000">
+
+    <style>
+        .review-form {
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 30px auto;
+            text-align: left;
+            border: 1px solid #333;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffd700;
+            font-weight: bold;
+        }
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #2c2c2c;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .submit-btn {
+            background-color: #8b0000;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .submit-btn:hover {
+            background-color: #a50000;
+        }
+
+        #success-message {
+            display: none;
+            background-color: rgba(0, 128, 0, 0.2);
+            border: 1px solid #4caf50;
+            color: #4caf50;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1> Кинопленка</h1>
+    </header>
+
+    <main>
+        <section class="reviews-section">
+            <h2>Отзывы зрителей</h2>
+            <p>Оставьте свой отзыв о просмотренном фильме.</p>
+
+            <form id="reviewForm" class="review-form">
+                <div class="form-group">
+                    <label for="userName">Ваше имя:</label>
+                    <input type="text" id="userName" name="userName" placeholder="Иван Иванов" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="movieSelect">Выберите фильм:</label>
+                    <select id="movieSelect" name="movieSelect" required>
+                        <option value="" disabled selected> Выберите из списка </option>
+                        <option value="Подольские курсанты">Подольские курсанты</option>
+                        <option value="Титаник">Титаник</option>
+                        <option value="Землетрясение">Землетрясение</option>
+                        <option value="Дангал">Дангал</option>
+                        <option value="Побег из Шоушенка">Побег из Шоушенка</option>
+                        <option value="Достать ножи">Достать ножи</option>
+                        <option value="Они сражались за Родину">Они сражались за Родину</option>
+                        <option value="Спеши любить">Спеши любить</option>
+                        <option value="Пальма">Пальма</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="userReview">Ваш отзыв:</label>
+                    <textarea id="userReview" name="userReview" placeholder="Напишите ваши впечатления" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Отправить отзыв</button>
+            </form>
+
+            <div id="success-message">
+                Спасибо! Ваш отзыв отправлен!
+            </div>
+
+            <div id="reviews-list" style="margin-top: 40px;">
+                <div style="background: #1e1e1e; padding: 20px; border-radius: 8px; text-align: center; color: #777;">
+                    <em>Пока отзывов нет. Будьте первым!</em>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог фильмов</a></li>
+            <li><a href="reviews.html">Отзывы</a></li>
+        </ul>
+    </nav>
+
+    <footer>
+        <p>&copy; 2026 Кинопленка.</p>
+    </footer>
+
+    <script>
+        document.getElementById('reviewForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const successMsg = document.getElementById('success-message');
+            successMsg.style.display = 'block';
+            this.reset();
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 4000);
+        });
+    </script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('SW registered:', reg))
+        .catch(err => console.log('SW failed:', err));
+    });
+  }
+</script>
+
+</body>
+</html>
